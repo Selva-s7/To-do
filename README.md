@@ -1,16 +1,59 @@
-# React + Vite
+#  Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, responsive todo app built with React. Add tasks, mark them complete, delete them, and filter by status. Everything persists in your browser, so there's no backend or account needed.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+##  Features
+- Add tasks, with validation that blocks empty or whitespace-only input
+- Mark tasks as completed (strikethrough styling)
+- Delete individual tasks
+- Filter by **All**, **Active**, or **Completed**
+- Empty-state message when there's nothing to show
+- Tasks persist across page reloads using `localStorage`
+- Responsive layout that works on desktop and mobile
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built With
+- React (function components and hooks)
+- Vite
+- CSS3 (custom properties, flexbox)
+- Browser `localStorage` API
 
-## Expanding the ESLint configuration
+##  Component Structure
+```
+App                 → owns the todos list and the active filter
+├── AddToDoForm     → owns the text being typed, sends finished todos up
+├── ToDoList        → displays the list it's given
+│   └── TodoItem    → displays one todo (toggle and delete)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+State lives in the lowest component that needs it. Data flows **down** as props, and events flow **up** through callback functions.
+```
+## Getting Started
+
+
+git clone https://github.com/Selva-s7/To-do.git
+cd your-repo-name
+npm install
+npm run dev
+```
+
+Then open the local URL shown in your terminal (usually `http://localhost:5173`).
+```
+## 🧠 What I Learned
+- Structuring a React app into components and deciding where each piece of state should live
+- Lifting state up and passing callback props so child components can update the parent
+- Updating state immutably with the spread operator, `.map()` and `.filter()` instead of mutating arrays
+- Using `useEffect` to sync state to `localStorage`
+- Loading saved data through a lazy `useState` initializer, which avoids a bug where an empty initial state overwrites saved data on first render
+- Rendering lists with stable, unique `key` values
+- Debugging layout issues with browser DevTools (a class on the wrong wrapper turned a vertical layout into a flex row)
+
+## 📌 Future Improvements
+- Edit existing tasks
+- Due dates and priorities
+- Drag-and-drop reordering
+- Dark mode
+- Clear-completed button
+
+---
+My first React project, built while learning React from the ground up 
